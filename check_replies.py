@@ -41,18 +41,25 @@ try:
         if st != "OK" or not msg_data or not msg_data[0]: continue
         hdr = email.message_from_bytes(msg_data[0][1])
         subj, sender = dec(hdr.get("Subject")), dec(hdr.get("From"))
-        # 只保留他人对「每日简报」的回复（排除自己发出的和无关历史邮件）
+        # 只保留对「每日简报」的回复（用户常用同一邮箱回复，不能按发件人排除）
         if not re.search(r"回复|Re:", subj, re.I): continue
         if "简报" not in subj: continue
-        if user.lower() in sender.lower(): continue
         replies.append((mid, sender, subj))
     print("recent replies:", len(replies))
     for mid, sender, subj in replies[-3:]:
-        st, body_data = m.fetch(mid, "(BODY.PEEK[1])")
+        st, full = m.fetch(mid, "(RFC822)")
         body = ""
-        if st == "OK" and body_data and body_data[0]:
-            part = email.message_from_bytes(body_data[0][1])
-            body = safe_decode(part.get_payload(decode=True) or b"", part.get_content_charset())
+        if st == "OK" and full and full[0]:
+            msg = email.message_from_bytes(full[0][1])
+            if msg.is_multipart():
+                for part in msg.walk():
+                    if part.get_content_type() == "text/plain":
+                        body = safe_decode(part.get_payload(decode=True) or b"", part.get_content_charset())
+                        break
+            else:
+                body = safe_decode(msg.get_payload(decode=True) or b"", msg.get_content_charset())
+            # 截取第一段正文，去掉引文
+            body = body.split("---原始邮件---")[0].split("-- ")[0].strip()
         print("---")
         print("From:", sender)
         print("Subject:", subj)
