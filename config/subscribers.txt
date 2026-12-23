@@ -1,0 +1,9 @@
+# 每日简报收件人，每行一个邮箱；# 开头为注释，空行忽略
+# 用 manage.sh add-user / remove-user 修改，不要直接改此文件
+2499116409@qq.com
+3237706252@qq.com
+2536910603@qq.com
+3407747367@qq.com
+1722290940@qq.com
+3133636102@qq.com
+chenxuli0810@163.com
