@@ -37,7 +37,7 @@ def main():
 
     to_raw = os.environ.get(
         "MAIL_TO",
-        "2499116409@qq.com,3237706252@qq.com,2536910603@qq.com,3407747367@qq.com,1722290940@qq.com",
+        "2499116409@qq.com,3237706252@qq.com,2536910603@qq.com,3407747367@qq.com,1722290940@qq.com,3133636102@qq.com",
     )
     to_addrs = [a.strip() for a in to_raw.replace(";", ",").split(",") if a.strip()]
     sender = os.environ.get("SMTP_SENDER", user)
