@@ -35,11 +35,16 @@ def main():
         print("ERROR: SMTP_PORT must be an integer")
         sys.exit(2)
 
-    to_raw = os.environ.get(
-        "MAIL_TO",
-        "2499116409@qq.com,3237706252@qq.com,2536910603@qq.com,3407747367@qq.com,1722290940@qq.com,3133636102@qq.com,chenxuli0810@163.com",
-    )
-    to_addrs = [a.strip() for a in to_raw.replace(";", ",").split(",") if a.strip()]
+    # 收件人优先级: MAIL_TO 环境变量 > config/subscribers.txt
+    sub_file = os.path.join(os.path.dirname(os.path.abspath(__file__)), "config", "subscribers.txt")
+    to_raw = os.environ.get("MAIL_TO")
+    if to_raw is None:
+        if os.path.exists(sub_file):
+            lines = [l.strip() for l in open(sub_file, encoding="utf-8")]
+            to_raw = ",".join(l for l in lines if l and not l.startswith("#"))
+        else:
+            to_raw = "2499116409@qq.com"
+    to_addrs = [a.strip() for a in to_raw.replace(";", ",").split(",") if a.strip() and not a.strip().startswith("#")]
     sender = os.environ.get("SMTP_SENDER", user)
 
     if not user or not password:
@@ -50,7 +55,7 @@ def main():
         sys.exit(4)
 
     msg = MIMEText(body, "plain", "utf-8")
-    msg["Subject"] = Header("每日简报 · GitHub 热点 / AI 比赛 / 学习路线", "utf-8")
+    msg["Subject"] = Header("每日简报 · GitHub 热点 / AI 竞赛 / 前沿论文", "utf-8")
     msg["From"] = formataddr(("nanoMuse 每日简报", sender))
     msg["To"] = ", ".join(to_addrs)
 
