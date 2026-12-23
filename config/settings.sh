@@ -6,3 +6,5 @@ SCHEDULE_ENABLED="true"
 GITHUB_REPO="HuskyChen-cpu/lynu-schedule-sync"
 # 定时任务标签
 TASK_LABEL="每日 8 点前沿 AI 简报（技术赛+论文）"
+# 测试发信默认只发这个邮箱，避免误群发
+TEST_EMAIL="2499116409@qq.com"
