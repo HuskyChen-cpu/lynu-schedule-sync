@@ -20,7 +20,7 @@
 
 3）前沿 AI 论文 10 篇：从 arXiv 最新列表（https://arxiv.org/list/cs.CV/recent、cs.LG、cs.AI、cs.RO 及 https://arxiv.org/search/ 定向搜索）抓取真实论文，覆盖上述六个方向（每方向 1-2 篇），每篇给出：方向标签、英文标题、作者、中文解读（讲清楚做了什么、亮点）、arXiv 链接。禁止编造论文。
 
-4）发送邮件：把完整简报写入 /var/minis/workspace/daily_brief.md，然后运行 python3 /var/minis/workspace/send_mail.py /var/minis/workspace/daily_brief.md，发到 2499116409@qq.com、3237706252@qq.com、2536910603@qq.com（不要发学校邮箱）。若脚本报错，如实说明，不要谎称成功。
+4）发送邮件：把完整简报写入 /var/minis/workspace/daily_brief.md，然后运行 python3 /var/minis/workspace/send_mail.py /var/minis/workspace/daily_brief.md，发到 2499116409@qq.com、3237706252@qq.com、2536910603@qq.com、3407747367@qq.com、1722290940@qq.com（不要发学校邮箱）。若脚本报错，如实说明，不要谎称成功。
 
 5）检查邮件回复：运行 python3 /var/minis/workspace/check_replies.py，若发现针对简报的回复，把回复内容摘要附在会话末尾，方便用户后续调整定制内容。
 
