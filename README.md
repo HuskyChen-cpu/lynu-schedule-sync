@@ -22,15 +22,41 @@
 | `build_brief.py` | 组装每日简报 Markdown |
 | `daily_brief_prompt.txt` | 每日 8:00 定时任务的完整提示词与分类规则 |
 
-## 每日简报系统
+## 每日简报系统（配置驱动）
 
-- 定时：每天 08:00（nanoMuse 定时任务，新建会话运行 `daily_brief_prompt.txt`）
+所有 customization 集中在 `config/` 三个文件，**一处修改，全链路生效**：
+
+| 配置文件 | 管什么 |
+|---------|--------|
+| `config/subscribers.txt` | 收件人列表，每行一个邮箱 |
+| `config/settings.sh` | 推送时间、任务标签、GitHub 仓库 |
+| `config/custom_rules.md` | 自定义要求（比赛分类、板块增减、格式要求等） |
+
+`manage.sh` 是统一入口，改完自动重建定时任务：
+
+```sh
+sh manage.sh users                     # 查看收件人
+sh manage.sh add-user a@b.com          # 加用户 + 自动重建任务
+sh manage.sh remove-user a@b.com       # 移除用户 + 重建
+sh manage.sh set-time 07:30            # 改推送时间
+sh manage.sh rule "论文改成 5 篇"       # 追加自定义要求
+sh manage.sh rules                     # 查看所有规则
+sh manage.sh rebuild                   # 从配置重新生成提示词并重建任务
+sh manage.sh send-test a@b.com         # 发测试邮件（不填则发全部）
+sh manage.sh replies                   # 检查邮件回复
+sh manage.sh sync                      # 同步变更到 GitHub（需 GITHUB_TOKEN）
+sh manage.sh status                    # 查看状态
+```
+
+`daily_brief_prompt.txt` 由 `manage.sh` 从配置自动生成，不要手改。
+`send_mail.py` 发信时直接读 `config/subscribers.txt`（`MAIL_TO` 环境变量可临时覆盖）。
+
+- 定时：每天 08:00（nanoMuse 定时任务，新建会话运行生成的提示词）
 - 内容：GitHub 日榜 Top 10（详细指标+中文解释+链接）→ 技术算法类比赛（四维分析+优先级）→ 10 篇 arXiv 前沿论文（视觉/VLA/大模型/强化学习/世界模型/自动驾驶）
-- 收件人：`2499116409@qq.com`、`3237706252@qq.com`、`2536910603@qq.com`、`3407747367@qq.com`、`1722290940@qq.com`、`3133636102@qq.com`、`chenxuli0810@163.com`
 - **比赛分类规则**：AI 创作类（AIGC 视频/图片/音乐/文案等）统一归为「水赛」，单独附列、不计入正式名额；正式比赛只收需要真实 AI/微调/算法开发、名牌高校参与多的技术赛（如中国智能车未来挑战赛）
 - 双向定制：回复简报邮件后，`check_replies.py` 通过 IMAP 拉取回复内容
 
-环境变量（不要提交到仓库）：`SMTP_USER`、`SMTP_PASSWORD`（QQ 邮箱授权码，同时用于 SMTP 发信和 IMAP 收信），可选 `MAIL_TO`、`SMTP_HOST`、`SMTP_PORT`。
+环境变量（不要提交到仓库）：`SMTP_USER`、`SMTP_PASSWORD`（QQ 邮箱授权码，同时用于 SMTP 发信和 IMAP 收信），可选 `MAIL_TO`、`SMTP_HOST`、`SMTP_PORT`、`GITHUB_TOKEN`。
 
 ## 依赖
 
