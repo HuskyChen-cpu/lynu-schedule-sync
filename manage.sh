@@ -145,11 +145,9 @@ case "${1:-status}" in
     rebuild_task
     ;;
   send-test)
-    if [ -n "$2" ]; then
-      MAIL_TO="$2" python3 /var/minis/workspace/send_mail.py /var/minis/workspace/daily_brief.md
-    else
-      MAIL_TO=$(list_users | tr '\n' ',') python3 /var/minis/workspace/send_mail.py /var/minis/workspace/daily_brief.md
-    fi
+    TARGET="${2:-$TEST_EMAIL}"
+    echo "测试发送到: $TARGET"
+    MAIL_TO="$TARGET" python3 /var/minis/workspace/send_mail.py /var/minis/workspace/daily_brief.md
     ;;
   replies)
     python3 /var/minis/workspace/check_replies.py
