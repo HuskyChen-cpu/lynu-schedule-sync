@@ -56,6 +56,11 @@ sh manage.sh status                    # 查看状态
 - **比赛分类规则**：AI 创作类（AIGC 视频/图片/音乐/文案等）统一归为「水赛」，单独附列、不计入正式名额；正式比赛只收需要真实 AI/微调/算法开发、名牌高校参与多的技术赛（如中国智能车未来挑战赛）
 - 双向定制：回复简报邮件后，`check_replies.py` 通过 IMAP 拉取回复内容
 
+### 发送纪律（硬规则）
+- **测试/验证只发 `2499116409@qq.com`**：`send_mail.py --test` 或 `manage.sh send-test` 强制单一收件人，且不写入正式发送记录
+- **正式简报每天只发一次**：`send_mail.py` 用 `state/sent.log` 按「日期+内容摘要+收件人集合」去重，重复调用会 `SKIP`；确需重发加 `--force`
+- 定时任务提示词里也写明：先查 `state/sent.log`，今天发过就不再发
+
 环境变量（不要提交到仓库）：`SMTP_USER`、`SMTP_PASSWORD`（QQ 邮箱授权码，同时用于 SMTP 发信和 IMAP 收信），可选 `MAIL_TO`、`SMTP_HOST`、`SMTP_PORT`、`GITHUB_TOKEN`。
 
 ## 依赖
