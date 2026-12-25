@@ -83,9 +83,9 @@ sync_github() {
   git diff --cached --quiet || git commit -q -m "chore: 更新简报配置 $(date '+%Y-%m-%d %H:%M')"
   CHANGED=$(git diff-tree --no-commit-id --name-only -r HEAD 2>/dev/null || true)
   python3 - "$TOKEN" "$GITHUB_REPO" $CHANGED <<'PY'
-import sys, base64, urllib.request, json, time
+import sys, base64, urllib.request, json, time, os
 token, repo = sys.argv[1], sys.argv[2]
-files = sys.argv[3:]
+files = [f for f in sys.argv[3:] if os.path.isfile(f)]
 h = {'Authorization':'Bearer '+token,'User-Agent':'nanoMuse','Content-Type':'application/json'}
 for f in files:
     try:
@@ -145,9 +145,10 @@ case "${1:-status}" in
     rebuild_task
     ;;
   send-test)
+    # 硬规则：测试只发 2499（send_mail.py --test 强制单一收件人）
     TARGET="${2:-$TEST_EMAIL}"
-    echo "测试发送到: $TARGET"
-    MAIL_TO="$TARGET" python3 /var/minis/workspace/send_mail.py /var/minis/workspace/daily_brief.md
+    echo "测试发送到: $TARGET （不会影响正式去重记录）"
+    python3 "$HERE/send_mail.py" /var/minis/workspace/daily_brief.md --test
     ;;
   replies)
     python3 /var/minis/workspace/check_replies.py
