@@ -31,7 +31,7 @@
 
 【发送邮件】
 把完整简报写入 /var/minis/workspace/daily_brief.md，运行 python3 /var/minis/workspace/send_mail.py /var/minis/workspace/daily_brief.md，发到以下收件人：
-1722290940@qq.com,2499116409@qq.com,2536910603@qq.com,3133636102@qq.com,3237706252@qq.com,3407747367@qq.com,chenxuli0810@163.com
+1722290940@qq.com,2499116409@qq.com,2536910603@qq.com,3133636102@qq.com,3237706252@qq.com,3407747367@qq.com,chenxuli0810@163.com,cuhkweiyt2025@qq.com
 
 【检查回复】
 运行 python3 /var/minis/workspace/check_replies.py，若发现针对简报的回复，把回复内容摘要附在会话末尾。
