@@ -1,0 +1,82 @@
+[
+  {
+    "topic": "VLA / 具身智能",
+    "id": "2612.41454",
+    "title": "WAM Beats VLA on Most Tasks in a Controlled Comparison",
+    "authors": "Ying Wu, Boxuan Dong, Heshuai Li, Xuanchen Liu, Yuanhao Guo, Junyi Hu, Weijia Wu, Zhenxiong Tan, Weihao Yu",
+    "abstract": "在控制变量对比中，世界-动作模型（WAM）在大多数任务上优于视觉-语言-动作（VLA）模型，探讨了具身智能中用世界模型替代端到端 VLA 的可行性。",
+    "url": "https://arxiv.org/abs/2612.41454"
+  },
+  {
+    "topic": "世界模型",
+    "id": "2612.41455",
+    "title": "WorldShop: Training-Free Scene Editing for Interactive World Models",
+    "authors": "Kiymet Akdemir, Yusuf Dalva, Pinar Yanardag",
+    "abstract": "提出免训练的场景编辑方法，用于交互式世界模型，让生成的世界可被直接编辑和交互。",
+    "url": "https://arxiv.org/abs/2612.41455"
+  },
+  {
+    "topic": "世界模型",
+    "id": "2612.41448",
+    "title": "Motion World Models for Robot Control",
+    "authors": "（arXiv 2612.41448）",
+    "abstract": "面向机器人控制的运动世界模型，用世界模型预测动作后的运动状态来提升控制效果。",
+    "url": "https://arxiv.org/abs/2612.41448"
+  },
+  {
+    "topic": "自动驾驶",
+    "id": "2612.40879",
+    "title": "Applications of world models in autonomous driving",
+    "authors": "Zhengxian Chen, Pengyi Xiao, Boqi Li, Jiwei Yang, Lechen Hu, Wenfeng Guo, Jiapeng Li, Qizhang Wu, Yikai Zhang, Yanbiao Ma, Xiaoshuai Hao, Chaosheng Hu",
+    "abstract": "综述：世界模型如何预测交通场景演化，并用于数据生成、表征学习、仿真和规划；指出不同应用对世界模型的要求差异很大。",
+    "url": "https://arxiv.org/abs/2612.40879"
+  },
+  {
+    "topic": "自动驾驶",
+    "id": "2612.40796",
+    "title": "ORIGIN-0: Embracing Action-Centric Physical AI Pretraining",
+    "authors": "Zikang Zhou, Chantong Wang, Hongxin Chen, Liang Zhong, Yangxin Wu, Yiming Wan, Bin Zhang, Ruixiang Sun, Yi Sun, Kai Liang, Ruoyu Chen, Hua Hu, Xingtai",
+    "abstract": "提出以动作为中心的物理 AI 预训练范式，试图统一 VLA、世界-动作模型和动作条件世界模型，追问什么样的学习目标能让 Physical AI 规模化。",
+    "url": "https://arxiv.org/abs/2612.40796"
+  },
+  {
+    "topic": "视觉 / 多模态",
+    "id": "2612.41457",
+    "title": "Rethinking Scene Graphs in the Foundation Model Era: From Visual Relations to World-State Abstractions",
+    "authors": "Shengqiong Wu, Michael Ying Yang, Long Chen, Angela Dai, Ranjay Krishna, Hao Fei",
+    "abstract": "重新思考基础模型时代的场景图：从「视觉关系」走向「世界状态抽象」，这篇 74 页综述涵盖 29 张图、13 个表格，探讨场景图应如何表征世界状态。",
+    "url": "https://arxiv.org/abs/2612.41457"
+  },
+  {
+    "topic": "大模型 / LLM",
+    "id": "2612.41456",
+    "title": "One Native MLLM to Unify Streaming Spatial Reasoning and Reconstruction",
+    "authors": "Yiran Guan, Cheng Wang, Yuhan Liu, Pei Fu, Zhenbo Luo, Jian Luan, Dingkang Liang, Xiang Bai",
+    "abstract": "用一个原生多模态大模型统一流式空间推理与三维重建：既回答视频中的空间问题，又显式恢复深度和相机位姿，不再依赖单独的 3D 模块。",
+    "url": "https://arxiv.org/abs/2612.41456"
+  },
+  {
+    "topic": "大模型 / LLM",
+    "id": "2612.41332",
+    "title": "CADFlow: Evaluating Multimodal Agents on Productivity Tasks via Professional CAD Workflows",
+    "authors": "Yuchi Wang, Xinyu Fang, Rongyao Fang, Tiancheng Gu, Weihao Yu, Xilin Wei, Yizhou Wang, Dayiheng Liu, Hongsheng Li, Shuai",
+    "abstract": "用专业 CAD 工作流评测多模态大模型 Agent 的生产力任务表现，检验模型能力提升能否转化为可靠的专家级工作流完成度。",
+    "url": "https://arxiv.org/abs/2612.41332"
+  },
+  {
+    "topic": "强化学习 / RL",
+    "id": "2612.41057",
+    "title": "Nesterov Policy Optimization",
+    "authors": "Yuzhong Zhao, Lingjie Jiang, Yilin Jia, Xun Wu, Daixuan Cheng, Tengchao Lv, Zhiliang Peng, Shaohan Huang, Li Dong, Lei C",
+    "abstract": "提出 Nesterov 策略优化：针对可验证奖励的 RL 训练中异步 rollout、策略过期和训练-推理不匹配问题，在提升任务能力与保持通用能力之间取得更好平衡。",
+    "url": "https://arxiv.org/abs/2612.41057"
+  },
+  {
+    "topic": "强化学习 / RL",
+    "id": "2612.41191",
+    "title": "Improving Plasticity in Continual Reinforcement Learning via Orthogonal Equivalence Transformation",
+    "authors": "Guodong Zheng, Qiyang Zhou, Enneng Yang, Sijie Yang, Yihan Chen, Yan Sun, Peng Wang, Xiaochun Cao, Li Shen",
+    "abstract": "持续强化学习中「可塑性丧失」问题：提出用正交等价变换缓解 Agent 学习新任务时能力衰退。",
+    "url": "https://arxiv.org/abs/2612.41191"
+  }
+]
